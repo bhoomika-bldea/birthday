@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Adhi 🎂</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    text-align:center;
+    color:white;
+}
+
+.container {
+    padding-top:80px;
+}
+
+h1 {
+    font-size:50px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow:0 0 10px white; }
+    to { text-shadow:0 0 25px yellow; }
+}
+
+button {
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#2575fc;
+    cursor:pointer;
+    margin-top:30px;
+}
+
+button:hover {
+    background:yellow;
+    transform:scale(1.1);
+}
+
+.gallery, .videoSection {
+    display:none;
+    margin-top:40px;
+}
+
+.gallery img {
+    width:200px;
+    margin:10px;
+    border-radius:20px;
+    box-shadow:0 0 15px black;
+}
+
+video {
+    border-radius:20px;
+    box-shadow:0 0 20px black;
+}
+
+/* Confetti */
+.confetti{
+    position:fixed;
+    top:-10px;
+    width:10px;
+    height:10px;
+    animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Happy Birthday Adhi 🎂</h1>
+
+<button onclick="showMemories()">Click to See Memories 💖</button>
+
+<div class="gallery" id="memories">
+
+<p>
+Adhi, you are not just my brother — you are my strength, my comfort, and my biggest support. Whenever I feel low, you are always there to make me smile. You understand me without even saying a word. I honestly don’t know what I would do without you in my life. You make everything brighter just by being around. I’m truly blessed to have a brother like you. Thank you for always protecting, guiding, and caring for me. You mean more to me than words can ever express ❤️</p>
+
+<img src="./adhishivu1.jpeg">
+<img src="./adhishivu2.jpeg">
+<img src="./adhishivu3.jpeg">
+
+<br><br>
+
+<button onclick="showVideo()">🎁 Surprise For You</button>
+
+</div>
+
+<div class="videoSection" id="videoBox">
+<br>
+<h2>Special Surprise Video 🎥</h2>
+
+<video width="400" controls autoplay>
+<source src="./video.mp4" type="video/mp4" controls autoplay>
+</video>
+
+</div>
+
+</div>
+
+<script>
+function showMemories(){
+    document.getElementById("memories").style.display="block";
+    confettiFall();
+}
+
+function showVideo(){
+    document.getElementById("videoBox").style.display="block";
+}
+
+function confettiFall(){
+    for(let i=0;i<40;i++){
+        let conf=document.createElement("div");
+        conf.className="confetti";
+        conf.style.left=Math.random()*100+"vw";
+        conf.style.backgroundColor=
+        "hsl("+Math.random()*360+",100%,50%)";
+        document.body.appendChild(conf);
+        setTimeout(()=>conf.remove(),3000);
+    }
+}
+</script>
+
+</body>
+</html>
